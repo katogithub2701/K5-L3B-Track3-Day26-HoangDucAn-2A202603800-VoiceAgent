@@ -1,12 +1,82 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {
+    "question": "thường trú với tạm trú khác nhau thế nào vậy",
+    "expect": "Thường trú và tạm trú khác nhau thế nào?"
+  },
+  {
+    "question": "đăng ký thường trú thì nộp hồ sơ ở đâu",
+    "expect": "Nộp hồ sơ đăng ký thường trú ở đâu?"
+  },
+  {
+    "question": "nhà đứng tên mình thì có đăng ký thường trú được không",
+    "expect": "Nhà đứng tên mình thì đăng ký thường trú được không?"
+  },
+  {
+    "question": "đang thuê nhà có làm thường trú vào đó được không",
+    "expect": "Tôi đang thuê nhà thì đăng ký thường trú tại đó được không?"
+  },
+  {
+    "question": "vợ chuyển về ở với chồng thì đăng ký thường trú được chứ",
+    "expect": "Đăng ký thường trú vào nhà người thân cần gì?"
+  },
+  {
+    "question": "bé năm tuổi về ở với bố mẹ có cần chủ nhà đồng ý để nhập thường trú không",
+    "expect": "Bé dưới sáu tuổi nhập thường trú với bố mẹ có cần chủ nhà đồng ý không?"
+  },
+  {
+    "question": "tôi thuê trọ muốn chuyển thường trú vào đó thì cần giấy tờ gì",
+    "expect": "Thuê nhà hoặc phòng trọ muốn đăng ký thường trú cần giấy tờ nào?"
+  },
+  {
+    "question": "làm thường trú mất mấy ngày",
+    "expect": "Đăng ký thường trú mấy ngày thì có kết quả?"
+  },
+  {
+    "question": "nộp hồ sơ thường trú trực tuyến bằng cách nào",
+    "expect": "Nộp hồ sơ thường trú trực tuyến thế nào?"
+  },
+  {
+    "question": "o tro khac xa thuong tru hon mot thang thi can dang ky gi",
+    "expect": "Thuê trọ ngoài xã thường trú thì khi nào phải đăng ký tạm trú?"
+  },
+  {
+    "question": "đăng ký tạm trú thì đến công an nào làm",
+    "expect": "Đăng ký tạm trú nộp ở đâu?"
+  },
+  {
+    "question": "hồ sơ tạm trú gồm những gì vậy",
+    "expect": "Đăng ký tạm trú cần hồ sơ gì?"
+  },
+  {
+    "question": "con chưa đủ tuổi thành niên làm tạm trú cần bố mẹ đồng ý không",
+    "expect": "Người chưa thành niên đăng ký tạm trú cần ai đồng ý?"
+  },
+  {
+    "question": "được đăng ký tạm trú tối đa bao nhiêu năm",
+    "expect": "Tạm trú được đăng ký tối đa bao lâu?"
+  },
+  {
+    "question": "hồ sơ tạm trú mấy ngày thì có kết quả",
+    "expect": "Đăng ký tạm trú mấy ngày thì có kết quả?"
+  },
+  {
+    "question": "dùng VNeID đăng ký tạm trú online được không",
+    "expect": "Có thể đăng ký tạm trú qua VNeID không?"
+  },
+  {
+    "question": "làm hộ chiếu phổ thông trong nước cần giấy tờ gì",
+    "expect": null
+  },
+  {
+    "question": "đăng ký khai sinh trực tuyến cho con như thế nào",
+    "expect": null
+  },
+  {
+    "question": "đóng phạt vi phạm giao thông ở đâu",
+    "expect": null
+  },
+  {
+    "question": "thời tiết Hà Nội hôm nay thế nào",
+    "expect": null
+  }
 ]

@@ -5,19 +5,19 @@ Phạm vi: hướng dẫn cơ bản về đăng ký thường trú và tạm tr�
 ## Thường trú và tạm trú khác nhau thế nào?
 Thường trú là nơi công dân sinh sống ổn định, lâu dài và đã đăng ký. Tạm trú là nơi công dân sinh sống trong một khoảng thời gian nhất định ngoài phạm vi đơn vị hành chính cấp xã nơi đã đăng ký thường trú.
 
-## Đăng ký thường trú ở đâu?
+## Nộp hồ sơ đăng ký thường trú ở đâu?
 Nộp hồ sơ tại cơ quan đăng ký cư trú Công an cấp xã nơi có chỗ ở hợp pháp. Có thể nộp trực tiếp hoặc trực tuyến theo thủ tục trên Cổng Dịch vụ công Quốc gia, Cổng Dịch vụ công Bộ Công an hoặc ứng dụng VNeID.
 
-## Có nhà thuộc sở hữu của mình thì đăng ký thường trú được không?
+## Nhà đứng tên mình thì đăng ký thường trú được không?
 Công dân có chỗ ở hợp pháp thuộc quyền sở hữu của mình được đăng ký thường trú tại đó, trừ trường hợp pháp luật không cho đăng ký mới tại địa điểm đó. Cơ quan tiếp nhận sẽ kiểm tra điều kiện và thông tin về chỗ ở.
 
-## Thuê nhà có đăng ký thường trú được không?
+## Tôi đang thuê nhà thì đăng ký thường trú tại đó được không?
 Có thể đăng ký thường trú tại chỗ ở thuê, mượn hoặc ở nhờ nếu đáp ứng điều kiện pháp luật, gồm sự đồng ý cần thiết của chủ hộ và chủ sở hữu, hồ sơ về việc cho thuê hoặc cho ở nhờ, và điều kiện diện tích áp dụng tại địa phương. Hãy hỏi Công an cấp xã về hồ sơ của địa chỉ cụ thể.
 
 ## Đăng ký thường trú vào nhà người thân cần gì?
 Một số quan hệ gia đình được đăng ký thường trú tại chỗ ở của người thân khi có sự đồng ý của chủ hộ và chủ sở hữu, chẳng hạn vợ hoặc chồng về ở với nhau, cha mẹ với con, hoặc người giám hộ với người được giám hộ. Hồ sơ chứng minh quan hệ có thể không cần nộp nếu dữ liệu đã được cơ quan khai thác.
 
-## Trẻ dưới sáu tuổi có đăng ký thường trú với cha mẹ được không?
+## Bé dưới sáu tuổi nhập thường trú với bố mẹ có cần chủ nhà đồng ý không?
 Trẻ dưới sáu tuổi có thể đăng ký thường trú tại chỗ ở hợp pháp không thuộc sở hữu của mình khi về ở với cha, mẹ hoặc người giám hộ mà không cần sự đồng ý của chủ hộ và chủ sở hữu theo điều kiện luật định. Cơ quan tiếp nhận sẽ đối chiếu thông tin của trẻ và người đại diện.
 
 ## Đăng ký thường trú cần mẫu tờ khai nào?
@@ -26,13 +26,13 @@ Hồ sơ thường trú dùng Tờ khai thay đổi thông tin cư trú, mẫu C
 ## Nhà thuộc sở hữu của mình thì cần giấy tờ chứng minh chỗ ở không?
 Hồ sơ có thể cần giấy tờ chứng minh quyền sở hữu hoặc chỗ ở hợp pháp. Nếu dữ liệu đã có trong cơ sở dữ liệu được kết nối, hoặc cơ quan có thể xác minh từ nguồn dữ liệu hợp lệ, cơ quan đăng ký cư trú tự kiểm tra và không yêu cầu nộp lại giấy tờ đó.
 
-## Đăng ký thường trú vào nhà thuê cần giấy tờ nào?
+## Thuê nhà hoặc phòng trọ muốn đăng ký thường trú cần giấy tờ nào?
 Thông thường cần tờ khai CT01 có ý kiến đồng ý theo quy định, giấy tờ về việc cho thuê, cho mượn hoặc ở nhờ, và giấy tờ chứng minh điều kiện diện tích nếu được yêu cầu. Danh sách giấy tờ có thể khác theo trường hợp nên hãy kiểm tra phiếu hướng dẫn chính thức.
 
-## Đăng ký thường trú mất bao lâu?
+## Đăng ký thường trú mấy ngày thì có kết quả?
 Cơ quan đăng ký cư trú giải quyết trong bảy ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ. Nếu từ chối đăng ký, cơ quan phải trả lời bằng văn bản và nêu rõ lý do.
 
-## Đăng ký thường trú trực tuyến được không?
+## Nộp hồ sơ thường trú trực tuyến thế nào?
 Được. Có thể nộp hồ sơ qua Cổng Dịch vụ công Quốc gia, Cổng Dịch vụ công Bộ Công an hoặc VNeID theo dịch vụ đang cung cấp. Người nộp khai biểu mẫu điện tử và tải lên hoặc dẫn nguồn giấy tờ theo hướng dẫn của hệ thống.
 
 ## Thuê trọ ngoài xã thường trú thì khi nào phải đăng ký tạm trú?
@@ -50,7 +50,7 @@ Với người đăng ký tạm trú chưa thành niên, tờ khai cần ghi ý 
 ## Tạm trú được đăng ký tối đa bao lâu?
 Thời hạn một lần đăng ký tạm trú tối đa là hai năm. Có thể tiếp tục gia hạn nhiều lần nếu vẫn đủ điều kiện; hãy làm thủ tục gia hạn trước khi thời hạn hiện tại kết thúc.
 
-## Đăng ký tạm trú mất bao lâu?
+## Đăng ký tạm trú mấy ngày thì có kết quả?
 Thời hạn giải quyết thủ tục đăng ký tạm trú là ba ngày làm việc kể từ khi cơ quan tiếp nhận đủ hồ sơ hợp lệ. Thời gian bổ sung hoặc xác minh ngoài thời hạn này có thể ảnh hưởng đến ngày hoàn tất thực tế.
 
 ## Có thể đăng ký tạm trú qua VNeID không?
