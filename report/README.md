@@ -11,12 +11,12 @@
 Dài 1–2 phút, có đủ: một câu trả lời đúng, một câu ngoài phạm vi bị từ chối, một lần ngắt lời bot.
 Đặt quyền *Bất kỳ ai có đường liên kết đều xem được*.
 
-Link video: Chưa quay. Sẽ bổ sung sau khi hoàn tất phiên đánh giá và demo bằng giọng nói.
+Link video: https://drive.google.com/file/d/18WRFiB0eZya3kTNVLzW4Sb0yAYJDqyKB/view?usp=sharing
 
 ## Khai báo sử dụng AI
 
 | Công cụ | Dùng cho phần nào |
 | --- | --- |
-| OpenAI Codex | Hỗ trợ soạn knowledge base đăng ký cư trú, bộ câu hỏi retrieval và tài liệu dự án (ARCHITECTURE.md, EVALUATION.md, báo cáo). |
+| OpenAI Codex | Hỗ trợ triển khai tích hợp Gemini native để giữ thought signature qua tool-call, cập nhật cấu hình/README/kế hoạch, soạn knowledge base, bộ câu hỏi retrieval và tài liệu đánh giá. |
 
 Không dùng AI thì ghi "Không sử dụng".

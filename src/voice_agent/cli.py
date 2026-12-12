@@ -76,6 +76,10 @@ def ping_provider(cfg, provider: str) -> tuple[bool, str]:
             "https://api.cartesia.ai/voices",
             {"X-API-Key": key, "Cartesia-Version": "2025-04-16"},
         ),
+        "google": (
+            "https://generativelanguage.googleapis.com/v1beta/models",
+            {"x-goog-api-key": key},
+        ),
     }
     url, headers = requests[provider]
     try:
@@ -126,7 +130,9 @@ def cmd_run(args: argparse.Namespace) -> int:
         return 1
     cmd = [sys.executable, "-m", "voice_agent.bot", "--host", args.host, "--port", str(args.port)]
     print(f"→ Mở trình duyệt: http://localhost:{args.port}/client  (Ctrl+C để dừng)")
-    return subprocess.call(cmd, env=os.environ.copy())
+    env = os.environ.copy()
+    env.setdefault("PYTHONIOENCODING", "utf-8")
+    return subprocess.call(cmd, env=env)
 
 
 def has_video_link(text: str) -> bool:

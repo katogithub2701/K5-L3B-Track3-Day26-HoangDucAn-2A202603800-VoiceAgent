@@ -66,6 +66,19 @@ def build_llm(cfg: AgentConfig, system_instruction: str):
             api_key=cfg.api_key("anthropic"),
             settings=AnthropicLLMService.Settings(**common),
         )
+    if cfg.llm_provider == "google":
+        from pipecat.services.google.llm import GoogleLLMService
+
+        google_settings = _drop_empty(
+            model=cfg.model_for("llm"),
+            system_instruction=system_instruction,
+            temperature=cfg.llm_temperature,
+            max_tokens=cfg.llm_max_tokens,
+        )
+        return GoogleLLMService(
+            api_key=cfg.api_key("google"),
+            settings=GoogleLLMService.Settings(**google_settings),
+        )
     raise ValueError(f"LLM provider không hỗ trợ: {cfg.llm_provider}")
 
 

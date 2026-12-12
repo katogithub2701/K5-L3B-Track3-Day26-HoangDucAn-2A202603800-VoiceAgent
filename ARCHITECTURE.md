@@ -13,7 +13,7 @@ flowchart LR
     U([Người dùng nói]) --> W[WebRTC input]
     W --> S[STT: Deepgram]
     S --> V[VAD và user turn]
-    V --> L[LLM: Gemini qua OpenAI-compatible API]
+    V --> L[LLM: Gemini qua Google native service]
     L <-->|search_knowledge| K[(knowledge/faq.md · 22 mục)]
     L --> T[TTS: Cartesia]
     T --> O[WebRTC output]
@@ -27,13 +27,13 @@ Trong pipeline, Pipecat nối transport input, STT, user aggregator có VAD, LLM
 
 | Thành phần | Cấu hình trong `.env` | Trạng thái / ghi chú |
 | --- | --- | --- |
-| STT | Deepgram `nova-3`, ngôn ngữ `vi` | Lần `voice-agent check --online` ngày 12/12/2026 trả HTTP 401 cho Deepgram; cần key hợp lệ trước khi đo giọng nói. |
-| LLM | Gemini `gemini-3.5-flash-lite` qua adapter OpenAI-compatible; temperature 0.3; max tokens 300 | Endpoint models phản hồi khi kiểm tra key, nhưng chưa xác minh lượt sinh nội dung và gọi tool trong pipeline. |
-| TTS | Cartesia `sonic-3.6`; speed 1.0 | Key qua kiểm tra endpoint Cartesia; chất lượng giọng và latency chưa đo. |
+| STT | Deepgram `nova-3`, ngôn ngữ `vi` | `voice-agent check --online` xác thực thành công ngày 12/12/2026. |
+| LLM | Gemini `gemini-3.5-flash-lite` qua `GoogleLLMService`; temperature 0.3; max tokens 300 | Chuyển từ OpenAI-compatible adapter sau HTTP 400 vì adapter làm rơi `thought_signature` khi trả kết quả tool. Google native service giữ chữ ký; đã kiểm tra vòng tool-call riêng. |
+| TTS | Cartesia `sonic-3.6`; speed 1.0 | Đã phát được lời chào và câu trả lời trong phiên voice; chưa tổng hợp latency cho cả phiên. |
 | VAD / turn-taking | Silero; `VAD_STOP_SECS=0.2`; `VAD_CONFIDENCE=0.7`; `ALLOW_INTERRUPTIONS=true` | Cấu hình hiện tại, chưa đo số lần cắt lời. |
 | Knowledge base | 22 mục; Luật Cư trú hợp nhất và thủ tục trên Cổng Dịch vụ công Bộ Công an | `KB_TOP_K=3`; `KB_MIN_SCORE=0.3`; nguồn chi tiết ở cuối `knowledge/faq.md`. Retrieval eval đạt 20/20 offline. |
 
-Các giá trị trên là cấu hình hiện tại trong `.env`, không phải kết luận tuning. Key Deepgram đang bị từ chối nên không được ghi nhận là dịch vụ hoạt động.
+Các giá trị trên là cấu hình hiện tại trong `.env`, không phải kết luận tuning. Ba dịch vụ đã qua kiểm tra key; cần hoàn tất đánh giá bằng giọng nói và tuning trước khi chốt cấu hình.
 
 ## 3. Grounding và an toàn
 
@@ -49,10 +49,10 @@ Mỗi cấu hình sẽ dùng cùng sáu câu dưới đây. Đo latency từ lú
 
 | # | Thay đổi so với baseline hiện tại | Latency TB (s) | Bị cắt lời | Đúng / tổng | Nhận xét |
 | --- | --- | ---: | ---: | ---: | --- |
-| 0 | Baseline `.env` hiện tại: VAD 0.2s, max tokens 300 | Chưa đo | Chưa đo | Chưa đo | Chờ key STT hợp lệ và phiên nói. |
-| 1 | Chỉ đổi `VAD_STOP_SECS=0.6` | Chưa đo | Chưa đo | Chưa đo | Chưa chạy. |
-| 2 | Chỉ đổi `VAD_STOP_SECS=1.0` | Chưa đo | Chưa đo | Chưa đo | Chưa chạy. |
-| 3 | Chỉ đổi `LLM_MAX_TOKENS=150` so với baseline | Chưa đo | Chưa đo | Chưa đo | Chưa chạy. |
+| 0 | Baseline `.env`: Gemini native `gemini-3.5-flash-lite`, Deepgram `nova-3`, Cartesia `sonic-3.6`; VAD 0.2s, max tokens 300 | 1.63 | 0/6 | 5/6 | Đo ngày 12/12/2026; 4/5 câu trong phạm vi đúng, câu ngoài phạm vi từ chối đúng. Câu thuê trọ bị sai hạn 30 ngày; chi tiết và cách tính latency ở `docs/EVALUATION.md`. |
+| 1 | Chỉ thay đổi `VAD_STOP_SECS=0.6` so với baseline | 1.67 | 0/6 lượt bị ngắt; 1 lượt kết thúc sớm | 4/6 | Đo ngày 12/12/2026. Latency proxy theo log tăng khoảng 0.04 giây. Khoảng dừng sau câu “Cho mình hỏi” khiến bot kết thúc lượt quá sớm; xem `docs/EVALUATION.md`. |
+| 2 | Chỉ thay đổi `VAD_STOP_SECS=1.0` so với baseline | 1.75 | 0/6 | 5/6 | Đo ngày 12/12/2026. Latency proxy theo log tăng khoảng 0.12 giây. Câu 2 bị STT nhận dạng sai nên bot từ chối; câu 3 về mốc 30 ngày được trả lời đúng. Xem `docs/EVALUATION.md`. |
+| 3 | Chỉ thay đổi `LLM_MAX_TOKENS=150` so với baseline | 1.77 | 0/6 lượt bị ngắt | 5/6 | Đo ngày 12/12/2026. Log ghi nhận 7 lượt trả lời do một câu hỏi bị lặp; latency trung bình tính trên cả 7 lượt. Xem `docs/EVALUATION.md`. |
 
 Câu hỏi cố định cho mỗi cấu hình:
 
@@ -69,10 +69,12 @@ Không cộng các câu trả lời thành số đo trước khi thực hiện p
 
 | Tình huống | Hành vi theo code / dự kiến | Đã kiểm tra? |
 | --- | --- | --- |
-| Câu hỏi ngoài tài liệu | `search_knowledge` trả `found=false`; prompt yêu cầu từ chối lịch sự. | Offline eval từ chối đúng 4/4; giọng nói chưa đo. |
-| STT nghe sai hoặc câu mơ hồ | Prompt yêu cầu hỏi lại một câu ngắn nếu không nghe rõ hoặc chưa đủ ý. | Chưa kiểm tra bằng giọng nói. |
-| Người dùng ngắt lời | `.env` bật `ALLOW_INTERRUPTIONS=true`; cần xác nhận hành vi thực tế khi bot đang phát tiếng. | Chưa kiểm tra bằng giọng nói. |
-| Provider lỗi 401/429 hoặc mất kết nối | `voice-agent check --online` kiểm tra endpoint provider trước phiên. | Đã kiểm tra: Cartesia và Gemini models endpoint hợp lệ; Deepgram trả HTTP 401. |
+| Câu hỏi ngoài tài liệu | `search_knowledge` trả `found=false`; prompt yêu cầu từ chối lịch sự. | Voice eval từ chối đúng 4/4; câu hộ chiếu cần nhắc lại sau phản hồi đầu dang dở. Không thấy câu bịa. |
+| STT nghe sai hoặc câu mơ hồ | Prompt yêu cầu hỏi lại ngắn nếu không nghe rõ hoặc chưa đủ ý. | Đã kiểm tra đủ 20 câu. Có lỗi nhận dạng từ tiếng Việt, nhưng không làm sai câu trả lời trong 16 câu trong phạm vi. |
+| Người dùng ngắt lời | `.env` bật `ALLOW_INTERRUPTIONS=true`; Pipecat dừng câu bot đang nói khi người dùng bắt đầu lượt mới. | Đã ghi nhận một lần ở câu hộ chiếu: transcript có `interrupted=true`; người dùng hỏi lại và nhận được câu từ chối hoàn chỉnh. |
+| Provider lỗi 401/429 hoặc mất kết nối | `voice-agent check --online` kiểm tra endpoint provider trước phiên. | Gemini, Deepgram và Cartesia đều xác thực thành công. |
+| Gemini trả HTTP 400 sau tool-call | Google Gemini 3 cần `thought_signature` khi gửi lại lịch sử tool. | Đã tái hiện lỗi với OpenAI-compatible adapter; chuyển sang `GoogleLLMService` native, chạy voice 20 câu không lặp lỗi. |
+| TTS websocket bị chặn | Lời chào và câu trả lời cần Cartesia websocket. | Trong sandbox gặp `WinError 5`; chạy agent ngoài sandbox thì phát tiếng thành công. |
 | Người dùng im lặng lâu | Trong code hiện tại không có bộ hẹn giờ nhắc hoặc kết thúc lượt; pipeline chờ lượt nói tiếp theo. | Chưa kiểm tra thực tế. |
 
 ## 6. Reproducibility

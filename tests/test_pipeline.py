@@ -26,6 +26,16 @@ def test_bot_module_imports():
         ({}, "OpenAISTTService", "OpenAILLMService", "OpenAIRealtimeTTSService"),
         (
             {
+                "LLM_PROVIDER": "google",
+                "LLM_MODEL": "gemini-3.5-flash-lite",
+                "GOOGLE_API_KEY": "google-test-key",
+            },
+            "OpenAISTTService",
+            "GoogleLLMService",
+            "OpenAIRealtimeTTSService",
+        ),
+        (
+            {
                 "LLM_PROVIDER": "anthropic",
                 "ANTHROPIC_API_KEY": "sk-ant-test",
                 "STT_PROVIDER": "deepgram",
